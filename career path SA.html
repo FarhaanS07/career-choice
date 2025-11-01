@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CareerPath SA – Your Future Starts Here</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--c-healthcare:#dc2626;--c-tech:#1e40af;--c-business:#7c3aed;--c-education:#059669;--c-engineering:#ea580c;--c-creative:#db2777;}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui;}
+    body{background:#f8fafc;color:#111;line-height:1.5;}
+    header{background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.06);}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;}
+    .nav-brand h1{font-size:1.5rem;color:#111;}
+    .nav-brand span{font-size:.875rem;color:#555;}
+    .hero{padding:4rem 2rem;text-align:center;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;}
+    .hero h1{font-size:2.25rem;margin-bottom:1rem;}
+    .hero p{font-size:1.125rem;opacity:.9;margin-bottom:2rem;}
+    .search-container{display:flex;justify-content:center;margin-bottom:2rem;}
+    .search-box{display:flex;max-width:500px;width:100%;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.1);}
+    .search-box input{flex:1;border:none;padding:.75rem 1rem;font-size:1rem;}
+    .search-box button{background:#0077ff;color:#fff;border:none;padding:0 1rem;cursor:pointer;}
+    .quiz-section{background:#fff;padding:2rem;margin:2rem auto 0;max-width:900px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.08);}
+    .quiz-section h2{margin-bottom:1.5rem;text-align:center;}
+    .quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+    label{font-weight:600;margin-top:1rem;display:block;}
+    select{width:100%;padding:.6rem;font-size:1rem;margin-top:.25rem;}
+    .quiz-section button{margin-top:2rem;width:100%;padding:.75rem;font-size:1rem;background:#0077ff;color:#fff;border:none;border-radius:6px;cursor:pointer;}
+    .quiz-section button:hover{background:#005fd1;}
+    .container{max-width:1100px;margin:auto;padding:2rem;}
+    .category-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem;justify-content:center;}
+    .filter-btn{background:#e5e7eb;border:none;padding:.5rem 1rem;border-radius:6px;cursor:pointer;font-weight:500;}
+    .filter-btn.active{background:#0077ff;color:#fff;}
+    .careers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem;}
+    .career-card{border-radius:12px;padding:1.25rem;color:#fff;cursor:pointer;transition:transform .2s;}
+    .career-card:hover{transform:translateY(-4px);}
+    .career-card-header{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;}
+    .career-icon{font-size:2rem;}
+    .career-card-body{font-size:.95rem;}
+    .career-tags{display:flex;flex-wrap:wrap;gap:.25rem;margin:.75rem 0;}
+    .career-tag{background:rgba(255,255,255,.25);padding:.25rem .5rem;border-radius:4px;font-size:.75rem;}
+    .salary-range{font-weight:600;font-size:.875rem;margin-top:.5rem;}
+    .no-results{text-align:center;padding:3rem;}
+    .career-detail{padding:2rem;max-width:900px;margin:auto;}
+    .back-btn{background:#e5e7eb;border:none;padding:.5rem 1rem;border-radius:6px;cursor:pointer;margin-bottom:1rem;}
+    .career-header{color:#fff;padding:2rem;border-radius:12px;margin-bottom:2rem;text-align:center;}
+    .career-info-grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+    .info-card{background:#fff;border-radius:8px;padding:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.05);}
+    .info-card h3{margin-bottom:.75rem;}
+    .info-card ul{padding-left:1.25rem;}
+    .footer{text-align:center;padding:2rem;font-size:.875rem;color:#555;}
+    @media(max-width:600px){.hero h1{font-size:1.75rem;}.quiz-section{margin:1rem;}.quiz-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <div class="nav-brand">
+        <h1>CareerPath SA</h1>
+        <span>Your Future Starts Here</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="heroSection">
+      <div class="hero-content">
+        <h1>Discover Your Perfect Career Path</h1>
+        <p>Answer 8 quick questions and filter careers instantly</p>
+        <div class="search-container">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for careers (e.g., doctor, engineer, teacher...)">
+            <button class="search-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8-QUESTION QUIZ -->
+    <section class="quiz-section">
+      <h2>Answer 8 quick questions to find your match</h2>
+      <form id="quizForm">
+        <div class="quiz-grid">
+          <div>
+            <label>1. Favourite subject?</label>
+            <select name="subject" required>
+              <option value="math">Mathematics</option>
+              <option value="science">Physical Sciences</option>
+              <option value="life-science">Life Sciences</option>
+              <option value="accounting">Accounting</option>
+              <option value="languages">Languages</option>
+              <option value="art">Visual Art</option>
+              <option value="it">Information Technology</option>
+              <option value="business">Business Studies</option>
+              <option value="geography">Geography</option>
+              <option value="history">History</option>
+            </select>
+          </div>
+          <div>
+            <label>2. Preferred work setting?</label>
+            <select name="setting" required>
+              <option value="office">Office / Corporate</option>
+              <option value="outdoors">Outdoors / Field work</option>
+              <option value="lab">Laboratory / Research</option>
+              <option value="hospital">Hospital / Clinic</option>
+              <option value="school">School / University</option>
+              <option value="studio">Studio / Workshop</option>
+              <option value="remote">Remote / Home</option>
+              <option value="site">Construction Site</option>
+            </select>
+          </div>
+          <div>
+            <label>3. Preferred work style?</label>
+            <select name="style" required>
+              <option value="team">Team collaboration</option>
+              <option value="solo">Independent work</option>
+              <option value="lead">Leading others</option>
+              <option value="client">Client-facing</option>
+              <option value="hands">Hands-on practical</option>
+              <option value="analytical">Analytical / Research</option>
+              <option value="creative">Creative / Artistic</option>
+              <option value="routine">Structured routine</option>
+            </select>
+          </div>
+          <div>
+            <label>4. Strongest skills?</label>
+            <select name="skills" required>
+              <option value="problem">Problem solving</option>
+              <option value="communication">Communication</option>
+              <option value="creativity">Creativity</option>
+              <option value="leadership">Leadership</option>
+              <option value="technical">Technical / IT</option>
+              <option value="numerical">Numerical / Data</option>
+              <option value="empathy">Empathy / Caring</option>
+              <option value="precision">Precision / Detail</option>
+            </select>
+          </div>
+          <div>
+            <label>5. Interest area?</label>
+            <select name="interest" required>
+              <option value="health">Health & Medicine</option>
+              <option value="tech">Technology & IT</option>
+              <option value="business">Business & Finance</option>
+              <option value="education">Education & Training</option>
+              <option value="design">Design & Creativity</option>
+              <option value="science">Science & Research</option>
+              <option value="construction">Construction & Engineering</option>
+              <option value="social">Social Impact & Community</option>
+            </select>
+          </div>
+          <div>
+            <label>6. Preferred income level?</label>
+            <select name="income" required>
+              <option value="modest">Modest but stable (R200k-R500k)</option>
+              <option value="comfortable">Comfortable (R500k-R1M)</option>
+              <option value="high">High earning (R1M-R2M)</option>
+              <option value="very-high">Very high (R2M+)</option>
+              <option value="flexible">Flexible / Variable</option>
+            </select>
+          </div>
+          <div>
+            <label>7. Study commitment?</label>
+            <select name="study" required>
+              <option value="diploma">Diploma (1-2 years)</option>
+              <option value="degree">Bachelor's Degree (3-4 years)</option>
+              <option value="honours">Honours + Master's (5-6 years)</option>
+              <option value="professional">Professional exams (articles, boards)</option>
+              <option value="portfolio">Portfolio / Self-taught</option>
+            </select>
+          </div>
+          <div>
+            <label>8. Core value?</label>
+            <select name="values" required>
+              <option value="helping">Helping others</option>
+              <option value="innovation">Innovation & creativity</option>
+              <option value="security">Financial security</option>
+              <option value="recognition">Status & recognition</option>
+              <option value="balance">Work-life balance</option>
+              <option value="autonomy">Independence & autonomy</option>
+              <option value="challenge">Intellectual challenge</option>
+              <option value="stability">Job stability</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit">Find My Careers</button>
+      </form>
+    </section>
+
+    <!-- CAREER GRID -->
+    <section class="careers-section" id="careersListSection">
+      <div class="container">
+        <div class="category-filters">
+          <button class="filter-btn active" data-category="all">All Careers</button>
+          <button class="filter-btn" data-category="healthcare">Healthcare</button>
+          <button class="filter-btn" data-category="technology">Technology</button>
+          <button class="filter-btn" data-category="business">Business</button>
+          <button class="filter-btn" data-category="education">Education</button>
+          <button class="filter-btn" data-category="engineering">Engineering</button>
+          <button class="filter-btn" data-category="creative">Creative</button>
+        </div>
+        <div id="careersContainer" class="careers-grid"></div>
+        <div id="noResults" class="no-results" style="display:none;">
+          <h3>No careers found</h3>
+          <p>Try adjusting your search or browse our categories above</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="career-detail" id="careerDetailSection" style="display:none;"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 CareerPath SA. Empowering South African students to build their future.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ====================  ORIGINAL CAREER DATA  ==================== */
+    const careersData = [
+      {id:"doctor",title:"Medical Doctor",category:"healthcare",icon:"🩺",description:"Diagnose and treat illnesses, injuries, and medical conditions to improve patient health.",tags:["Medicine","Patient Care","Surgery"],salaryRange:"R800,000 - R2,500,000/year",requirements:["Bachelor of Medicine and Bachelor of Surgery (MBChB) - 6 years","Complete internship (2 years)","Community service (1 year)","Specialization (optional, 3-5 years)"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","University of KwaZulu-Natal"],subjects:["Mathematics (minimum 70%)","Physical Sciences (minimum 70%)","Life Sciences (minimum 70%)","English (minimum 60%)"],careerPath:["Complete matric with excellent grades","Apply for MBChB degree","Complete 6-year medical degree","Complete 2-year internship","Complete 1-year community service","Register with HPCSA","Optional: Specialize in chosen field"],workEnvironment:"Hospitals, clinics, private practice, community health centers"},
+      {id:"software-engineer",title:"Software Engineer",category:"technology",icon:"💻",description:"Design, develop, and maintain software applications and systems.",tags:["Programming","Problem Solving","Innovation"],salaryRange:"R350,000 - R1,200,000/year",requirements:["Bachelor of Science in Computer Science (3-4 years)","Bachelor of Engineering in Computer Engineering","Diploma in Information Technology (3 years)","Self-taught with strong portfolio"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","North-West University"],subjects:["Mathematics (minimum 70%)","Physical Sciences (recommended)","Information Technology (if available)","English (minimum 60%)"],careerPath:["Complete matric with strong maths","Study Computer Science or related field","Build programming portfolio","Complete internships","Start as junior developer","Advance to senior positions","Specialize in specific technologies"],workEnvironment:"Tech companies, banks, startups, remote work, consulting firms"},
+      {id:"teacher",title:"Teacher",category:"education",icon:"👨‍🏫",description:"Educate and inspire students across various subjects and grade levels.",tags:["Education","Leadership","Communication"],salaryRange:"R200,000 - R500,000/year",requirements:["Bachelor of Education (BEd) - 4 years","Bachelor's degree + Postgraduate Certificate in Education (PGCE)","Teaching subject specialization"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","Rhodes University"],subjects:["Two teaching subjects at minimum 60%","English (minimum 50%)","Mathematics (minimum 40%)","Additional Language (recommended)"],careerPath:["Complete matric with good grades","Study Bachelor of Education","Complete teaching practice","Register with SACE","Apply for teaching positions","Consider specialization or leadership roles"],workEnvironment:"Public schools, private schools, international schools, tutoring centers"},
+      {id:"engineer",title:"Engineer",category:"engineering",icon:"⚙️",description:"Design, build, and maintain infrastructure, machines, and systems.",tags:["Problem Solving","Design","Technical"],salaryRange:"R400,000 - R1,500,000/year",requirements:["Bachelor of Engineering (BEng) - 4 years","Bachelor of Science in Engineering (BSc Eng) - 4 years","Specialization in chosen field","Professional registration with ECSA"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","University of KwaZulu-Natal"],subjects:["Mathematics (minimum 70%)","Physical Sciences (minimum 70%)","English (minimum 60%)","Technical Drawing (recommended)"],careerPath:["Complete matric with excellent maths and science","Study engineering degree","Complete practical training","Register as candidate engineer","Gain professional experience","Register as professional engineer","Specialize or move to management"],workEnvironment:"Engineering firms, construction companies, manufacturing, mining, government"},
+      {id:"accountant",title:"Chartered Accountant",category:"business",icon:"📊",description:"Manage financial records, auditing, and provide financial advice to businesses.",tags:["Finance","Analysis","Compliance"],salaryRange:"R300,000 - R1,800,000/year",requirements:["Bachelor of Commerce (BCom) - 3 years","Postgraduate Diploma in Accounting (PGDA)","Complete SAICA articles (3-5 years)","Pass SAICA board exams"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","University of KwaZulu-Natal"],subjects:["Mathematics (minimum 60%)","Accounting (minimum 70%)","English (minimum 60%)","Business Studies (recommended)"],careerPath:["Complete matric with strong accounting","Study BCom Accounting","Complete PGDA","Find training contract","Complete articles","Pass SAICA board exams","Qualify as CA(SA)"],workEnvironment:"Accounting firms, corporates, banks, government, consulting"},
+      {id:"lawyer",title:"Lawyer",category:"business",icon:"⚖️",description:"Provide legal advice, represent clients, and practice law in various specializations.",tags:["Legal","Advocacy","Research"],salaryRange:"R250,000 - R2,000,000/year",requirements:["Bachelor of Laws (LLB) - 4 years","Complete articles of clerkship (2 years)","Pass attorney admission exams","Advocate pupillage (optional, 1 year)"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","University of KwaZulu-Natal"],subjects:["English (minimum 70%)","Any other 6 subjects (minimum 60%)","History (recommended)","Geography (recommended)"],careerPath:["Complete matric with excellent English","Study LLB degree","Find articles of clerkship","Complete practical training","Pass admission exams","Register as attorney or advocate","Specialize in chosen field"],workEnvironment:"Law firms, corporate legal departments, courts, government, private practice"},
+      {id:"nurse",title:"Professional Nurse",category:"healthcare",icon:"👩‍⚕️",description:"Provide patient care, administer treatments, and support healthcare teams.",tags:["Patient Care","Medical","Compassion"],salaryRange:"R200,000 - R600,000/year",requirements:["Diploma in Nursing (3 years)","Bachelor of Nursing Science (4 years)","Complete practical training","Register with SANC"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Nelson Mandela University","Nursing colleges nationwide"],subjects:["Mathematics (minimum 50%)","Physical Sciences (minimum 50%)","Life Sciences (minimum 50%)","English (minimum 50%)"],careerPath:["Complete matric with required subjects","Apply for nursing program","Complete theoretical and practical training","Register with SANC","Work in various healthcare settings","Specialize in chosen field","Consider advanced degrees"],workEnvironment:"Hospitals, clinics, private practice, community health, schools"},
+      {id:"graphic-designer",title:"Graphic Designer",category:"creative",icon:"🎨",description:"Create visual content for brands, websites, print media, and digital platforms.",tags:["Design","Creativity","Visual Communication"],salaryRange:"R180,000 - R600,000/year",requirements:["Bachelor of Fine Arts (BFA) - 3-4 years","Diploma in Graphic Design (3 years)","Portfolio of creative work","Proficiency in design software"],universities:["University of Cape Town (Michaelis School)","University of the Witwatersrand (Wits)","Stellenbosch University","Vega School","Red & Yellow Creative School"],subjects:["Visual Arts (minimum 60%)","English (minimum 60%)","Mathematics (minimum 40%)","Design (if available)"],careerPath:["Complete matric with art subjects","Build creative portfolio","Study design or fine arts","Gain experience through internships","Start as junior designer","Build client base","Specialize or freelance"],workEnvironment:"Design agencies, advertising firms, corporate marketing, freelance, startups"},
+      {id:"psychologist",title:"Psychologist",category:"healthcare",icon:"🧠",description:"Study human behavior and provide mental health services and therapy.",tags:["Mental Health","Research","Counseling"],salaryRange:"R300,000 - R800,000/year",requirements:["Bachelor of Psychology (3 years)","Honours in Psychology (1 year)","Master's in Psychology (2 years)","Internship and registration with HPCSA"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","Rhodes University"],subjects:["English (minimum 70%)","Mathematics (minimum 60%)","Life Sciences (recommended)","Any other subjects (minimum 50%)"],careerPath:["Complete matric with strong English","Study Bachelor of Psychology","Complete Honours degree","Apply for Master's program","Complete internship","Register with HPCSA","Specialize in chosen field"],workEnvironment:"Private practice, hospitals, schools, NGOs, research institutions, corporate wellness"},
+      {id:"data-scientist",title:"Data Scientist",category:"technology",icon:"📊",description:"Analyze complex data to help organizations make informed business decisions.",tags:["Analytics","Machine Learning","Statistics"],salaryRange:"R450,000 - R1,500,000/year",requirements:["Bachelor's in Mathematics, Statistics, or Computer Science","Master's in Data Science (recommended)","Strong programming skills","Statistical analysis expertise"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","UNISA"],subjects:["Mathematics (minimum 80%)","Physical Sciences (minimum 70%)","Information Technology (if available)","English (minimum 60%)"],careerPath:["Excel in mathematics and science","Study mathematics, statistics, or computer science","Learn programming languages (Python, R)","Complete data science projects","Gain experience through internships","Start as junior data analyst","Advance to senior data scientist roles"],workEnvironment:"Tech companies, banks, retail, healthcare, consulting, research institutions"},
+      {id:"architect",title:"Architect",category:"engineering",icon:"🏗️",description:"Design buildings and structures that are functional, safe, and aesthetically pleasing.",tags:["Design","Construction","Planning"],salaryRange:"R350,000 - R1,200,000/year",requirements:["Bachelor of Architecture (5 years)","Master of Architecture (optional)","Complete practical experience","Register with SACAP"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","University of KwaZulu-Natal","Nelson Mandela University"],subjects:["Mathematics (minimum 60%)","Physical Sciences (minimum 60%)","Visual Arts (recommended)","English (minimum 60%)"],careerPath:["Complete matric with maths and science","Study Bachelor of Architecture","Complete practical training","Gain work experience","Register with SACAP","Consider specialization","Start own practice or join firm"],workEnvironment:"Architectural firms, construction companies, government, property developers, freelance"},
+      {id:"marketing-manager",title:"Marketing Manager",category:"business",icon:"📈",description:"Develop and implement marketing strategies to promote products and services.",tags:["Strategy","Communication","Brand Management"],salaryRange:"R400,000 - R1,200,000/year",requirements:["Bachelor of Commerce in Marketing","Bachelor of Business Administration","Marketing qualification or experience","Digital marketing skills"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","UNISA"],subjects:["English (minimum 70%)","Mathematics (minimum 60%)","Business Studies (recommended)","Economics (recommended)"],careerPath:["Complete matric with good English","Study commerce or business degree","Gain marketing experience","Learn digital marketing tools","Start in junior marketing roles","Advance to management positions","Specialize in specific industries"],workEnvironment:"Corporations, marketing agencies, startups, NGOs, government, consulting"}
+    ];
+
+    /* ====================  QUIZ FILTERING (8 QUESTIONS)  ==================== */
+    function tagMatch(choice){
+      const map={
+        // subjects
+        math:["math"],science:["science"],"life-science":["life-science"],accounting:["accounting"],languages:["languages"],art:["art"],it:["it"],business:["business"],geography:["geography"],history:["history"],
+        // settings
+        office:["office","corporate"],outdoors:["outdoors","field"],lab:["lab","research"],hospital:["hospital","clinic"],school:["school","university"],studio:["studio","workshop"],remote:["remote","home"],site:["site","construction"],
+        // styles
+        team:["team","collaboration"],solo:["solo","independent"],lead:["lead","leading"],client:["client","facing"],hands:["hands","practical"],analytical:["analytical","research"],creative:["creative","artistic"],routine:["routine","structured"],
+        // skills
+        problem:["problem","solving"],communication:["communication"],creativity:["creativity"],leadership:["leadership"],technical:["technical","it"],numerical:["numerical","data"],empathy:["empathy","caring"],precision:["precision","detail"],
+        // interests
+        health:["health","medicine"],tech:["tech","technology"],business:["business","finance"],education:["education","training"],design:["design","creativity"],science:["science","research"],construction:["construction","engineering"],"social":["social","community"],
+        // income
+        modest:["modest","200k","500k"],comfortable:["comfortable","500k","1m"],high:["high","1m","2m"],"very-high":["very-high","2m+"],flexible:["flexible","variable"],
+        // study
+        diploma:["diploma","1-2"],degree:["degree","3-4"],honours:["honours","5-6"],professional:["professional","articles"],portfolio:["portfolio","self-taught"],
+        // values
+        helping:["helping","others"],innovation:["innovation","creativity"],security:["security","financial"],recognition:["recognition","status"],balance:["balance","life"],autonomy:["autonomy","independence"],challenge:["challenge","intellectual"],stability:["stability","job"]
+      };
+      return map[choice]||[];
+    }
+
+    function handleQuiz(e){
+      e.preventDefault();
+      const f=e.target;
+      const answers=[
+        ...tagMatch(f.subject.value),
+        ...tagMatch(f.setting.value),
+        ...tagMatch(f.style.value),
+        ...tagMatch(f.skills.value),
+        ...tagMatch(f.interest.value),
+        ...tagMatch(f.income.value),
+        ...tagMatch(f.study.value),
+        ...tagMatch(f.values.value)
+      ];
+
+      // score every career
+      careersData.forEach(c=>{
+        c._score=answers.reduce((s,a)=>s+c.tags.filter(t=>t.toLowerCase().includes(a.toLowerCase())||a.toLowerCase().includes(t.toLowerCase())).length,0);
+      });
+      const ranked=[...careersData].sort((a,b)=>b._score-a._score);
+      const best=ranked.filter(c=>c._score>0);
+      displayCareers(best.length?best:ranked.slice(0,9));
+      careersListSection.scrollIntoView({behavior:'smooth'});
+    }
+
+    /* ====================  ORIGINAL DISPLAY + SEARCH LOGIC  ==================== */
+    const searchInput=document.getElementById("searchInput");
+    const careersContainer=document.getElementById("careersContainer");
+    const noResults=document.getElementById("noResults");
+    const filterButtons=document.querySelectorAll(".filter-btn");
+    const heroSection=document.getElementById("heroSection");
+    const careersListSection=document.getElementById("careersListSection");
+    const careerDetailSection=document.getElementById("careerDetailSection");
+
+    let currentFilter='all';
+    let searchTerm='';
+
+    document.addEventListener("DOMContentLoaded",()=>{
+      displayCareers(careersData);
+      setupEventListeners();
+    });
+
+    function setupEventListeners(){
+      searchInput.addEventListener("input",handleSearch);
+      filterButtons.forEach(btn=>btn.addEventListener("click",handleFilter));
+      document.getElementById("quizForm").addEventListener("submit",handleQuiz);
+    }
+
+    function handleSearch(e){searchTerm=e.target.value.toLowerCase().trim(); filterAndDisplayCareers();}
+    function handleFilter(e){filterButtons.forEach(b=>b.classList.remove("active")); e.target.classList.add("active"); currentFilter=e.target.dataset.category; filterAndDisplayCareers();}
+
+    function filterAndDisplayCareers(){
+      let filtered=careersData;
+      if(currentFilter!=='all') filtered=filtered.filter(c=>c.category===currentFilter);
+      if(searchTerm) filtered=filtered.filter(c=>c.title.toLowerCase().includes(searchTerm)||c.description.toLowerCase().includes(searchTerm)||c.tags.some(t=>t.toLowerCase().includes(searchTerm)));
+      displayCareers(filtered);
+    }
+
+    function displayCareers(careers){
+      careersContainer.innerHTML='';
+      if(careers.length===0){noResults.style.display='block'; return;}
+      noResults.style.display='none';
+      careers.forEach(c=>careersContainer.appendChild(createCareerCard(c)));
+    }
+
+    function createCareerCard(career){
+      const card=document.createElement("div"); card.className=`career-card ${career.category}`;
+      const colors={healthcare:['#dc2626','#ef4444'],technology:['#1e40af','#3b82f6'],business:['#7c3aed','#8b5cf6'],education:['#059669','#10b981'],engineering:['#ea580c','#f97316'],creative:['#db2777','#ec4899']};
+      const [c1,c2]=colors[career.category]||colors.technology;
+      card.style.background=`linear-gradient(135deg,${c1},${c2})`;
+      card.innerHTML=`
+        <div class="career-card-header"><span class="career-icon">${career.icon}</span><h3>${career.title}</h3></div>
+        <div class="career-card-body"><p class="career-description">${career.description}</p>
+        <div class="career-tags">${career.tags.map(t=>`<span class="career-tag">${t}</span>`).join('')}</div>
+        <div class="salary-range">${career.salaryRange}</div></div>`;
+      card.addEventListener("click",()=>showCareerDetail(career));
+      return card;
+    }
+
+    function showCareerDetail(career){
+      const colors={healthcare:['#dc2626','#ef4444'],technology:['#1e40af','#3b82f6'],business:['#7c3aed','#8b5cf6'],education:['#059669','#10b981'],engineering:['#ea580c','#f97316'],creative:['#db2777','#ec4899']};
+      const [c1,c2]=colors[career.category]||colors.technology;
+      careerDetailSection.innerHTML=`
+        <button class="back-btn" onclick="hideCareerDetail()">← Back to Careers</button>
+        <div class="career-header ${career.category}" style="background:linear-gradient(135deg,${c1},${c2});color:#fff;border-radius:12px;padding:2rem;text-align:center;">
+          <span class="career-icon">${career.icon}</span><h1>${career.title}</h1><p>${career.description}</p>
+          <div class="salary-range" style="background:rgba(255,255,255,.2);display:inline-block;margin-top:1rem;padding:.5rem 1rem;border-radius:6px;">${career.salaryRange}</div>
+        </div>
+        <div class="career-info-grid">
+          <div class="info-card"><h3>📚 Study Requirements</h3><ul>${career.requirements.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+          <div class="info-card"><h3>🎓 Top South African Universities</h3><ul>${career.universities.map(u=>`<li>${u}</li>`).join('')}</ul></div>
+          <div class="info-card"><h3>📝 Matric Subjects Needed</h3><ul>${career.subjects.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+          <div class="info-card"><h3>🎯 Career Path</h3><ul>${career.careerPath.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+          <div class="info-card"><h3>💼 Work Environment</h3><p>${career.workEnvironment}</p></div>
+          <div class="info-card"><h3>🏷️ Skills & Specializations</h3><div class="career-tags">${career.tags.map(t=>`<span class="career-tag">${t}</span>`).join('')}</div></div>
+        </div>`;
+      heroSection.style.display='none';
+      careersListSection.style.display='none';
+      careerDetailSection.style.display='block';
+      window.scrollTo(0,0);
+    }
+
+    function hideCareerDetail(){
+      careerDetailSection.style.display='none';
+      heroSection.style.display='block';
+      careersListSection.style.display='block';
+      window.scrollTo(0,0);
+    }
+  </script>
+</body>
+</html>
